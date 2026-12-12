@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesen B2 Beruf — ответы из сборника</title>
+<meta name="claude:search" content="Тренажёр для запоминания ответов к заданиям Lesen Teil 1–4 и вопросам 19–20 к Beschwerde экзамена telc Deutsch-Test für den Beruf B2. Карточки в две колонки: слева задание по-немецки с переводом, справа ответ зелёным и неверные варианты красным, внизу ловушки; плюс тест с перемешанными ответами. Похоже на флеш-карты и шпаргалку для подготовки к экзамену.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0d0d);--ink:light-dark(#111,#f1f1f1);--mut:light-dark(#5b5b5b,#a9a9a9);--line:light-dark(#e3e3e3,#2a2a2a);--mint:#b8f5d0;--acc:light-dark(#0a7a45,#b8f5d0);--ok:light-dark(#dff8ea,#143d27);--bad:light-dark(#fde3e1,#4a1d1a);--card:light-dark(#f6f6f4,#171717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:1100px;margin:0 auto;padding:0 16px}
+.ru{color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#000;color:#fff}
+header .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding-block:28px}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:10px 0 0;color:#cfcfcf;max-width:60ch}
+.big{background:var(--mint);color:#000;border-radius:4px;padding:18px 20px;display:grid;align-content:center}
+.big b{font:700 clamp(40px,7vw,64px)/1 "Space Grotesk",sans-serif}
+.big span{font-size:15px}
+.big ol{margin:10px 0 0;padding-left:20px;font-size:14px}
+@media(max-width:760px){header .w{grid-template-columns:1fr}}
+</style>
+<header><div class="w">
+ <div>
+  <h1>Lesen: узнать текст — вспомнить ответ</h1>
+  <p>Все варианты Lesen Teil 1–4 и вопросы 19–20 к Beschwerde из сборника «Alle Information» от 08.12.26 с ответами группы. Буквы и порядок на экзамене меняются — учим, <b>кто чего хочет и что сказано в тексте</b>.</p>
+ </div>
+ <div class="big">
+  <b id="cnt">—</b><span>заданий · <span id="vcnt"></span> вариантов</span>
+  <ol><li>По заголовку и именам узнаёшь вариант.</li><li>Вспоминаешь факт.</li><li>Находишь его в тексте и подтверждаешь.</li></ol>
+ </div>
+</div></header>
+
+<style>
+nav{position:static;background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+nav .w{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button,select{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:15px}
+select{font-size:16px;color:var(--ink);max-width:100%}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<nav><div class="w">
+ <div class="seg" id="modes"><button data-m="cards">Карточки</button><button data-m="test">Тест</button><button data-m="faq">FAQ</button></div>
+ <div class="seg" id="teile"><button data-t="0">Все</button><button data-t="1">Teil 1</button><button data-t="2">Teil 2</button><button data-t="3">Teil 3</button><button data-t="4">Teil 4</button><button data-t="5">BA 19–20</button><button data-t="6">Задания БА</button></div>
+ <select id="vsel" aria-label="Вариант"></select>
+</div></nav>
+
+<style>
+main{padding-block:20px 60px}
+.vh{margin:28px 0 10px;padding-top:14px;border-top:3px solid var(--ink)}
+.vh h2{font-size:24px}
+.vh .k{font-weight:600;margin-top:4px}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:3px;background:var(--card);border:1px solid var(--line);margin:4px 4px 0 0}
+.row{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.n{font:700 18px "Space Grotesk",sans-serif}
+.ans{font-weight:600;color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin:12px 0}
+.q{font-size:18px;font-weight:600}
+.opts{list-style:none;padding:0;margin:10px 0}
+.opts li{padding:8px 10px;border-radius:4px;margin:4px 0;border:1px solid var(--line)}
+.opts li.ok{background:var(--ok);border-color:var(--acc)}
+.opts li.no{opacity:.6}
+.fact{margin-top:8px;padding-left:12px;border-left:4px solid var(--mint)}
+.sig{font-style:italic}
+.warn{margin-top:8px;padding:8px 10px;background:#ffe9b3;color:#000;border-radius:4px;font-size:14px}
+details{margin-top:8px}summary{cursor:pointer;color:var(--mut);min-height:32px}
+.rf{display:inline-block;font:700 15px "Space Grotesk";padding:2px 10px;border-radius:3px;background:var(--mint);color:#000}
+.rf.F{background:#ffd2cc}
+.txt{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 12px;margin:8px 0}
+.txt div{white-space:pre-line;font-size:15px;padding:4px 0 10px}
+.lt{font-weight:700;font-family:"Space Grotesk";margin-right:6px}
+.vc{border:1px solid var(--line);border-radius:10px;margin:22px 0;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
+.vc>header{background:var(--ink);color:var(--bg);padding:12px 16px}
+.vc>header h2{font-size:21px}
+.keys{margin-top:6px;font-size:14px}.keys span{display:inline-block;background:rgba(184,245,208,.18);border:1px solid rgba(184,245,208,.5);border-radius:3px;padding:1px 7px;margin:3px 4px 0 0}
+.keys i{font-style:normal;opacity:.75}
+.ttag{font-size:12px;opacity:.8;margin-left:6px}
+.colh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:8px 14px 0;font-size:12px;color:var(--mut);text-transform:none}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px 14px;border-top:1px solid var(--line);break-inside:avoid}
+.pr .l,.pr .r{border-radius:6px;padding:8px 10px}
+.pr .l{background:light-dark(#eef3fb,#17202c)}
+.pr .r{background:var(--ok)}
+.pr .r.x{background:light-dark(#f1f1f1,#222)}
+.de{font-weight:600}.ruv{color:var(--mut);font-size:14px;margin-top:2px}
+.nm{font:700 15px "Space Grotesk";margin-right:4px}
+.no2{margin-top:6px;font-size:13px;color:light-dark(#9b2c22,#ff9c90)}
+.no2 div{margin-top:3px}
+.why{margin-top:6px;font-size:13px;padding-left:8px;border-left:3px solid var(--mint)}
+.trap{background:var(--bad);padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+.trap>b{display:block;margin-bottom:4px}
+.trap p{margin:6px 0}
+.alt{font-size:12px;background:var(--mint);color:#000;border-radius:3px;padding:0 6px;margin-left:4px}
+.vc .txt{margin:10px 14px}
+
+
+.sub{font:700 20px "Space Grotesk";margin-top:6px}.sub i{font:400 15px Inter;opacity:.8}
+.subs{font-size:13px;opacity:.7;margin-top:4px}
+.xw{font-size:13px;opacity:.85;margin-top:6px}
+.anc{margin-top:6px;font-size:14px}.al{font-size:12px;color:var(--mut);margin-right:2px}
+.big2{font:700 17px "Space Grotesk";margin-top:2px}
+.long{margin-top:6px;font-size:13px;padding-top:6px;border-top:1px dashed var(--line)}
+.ans2{font-weight:600;margin-top:6px}
+.why2{font-size:13px}
+.agenda{padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card)}
+.agh{font-size:12px;color:var(--mut);margin-bottom:6px}
+.agr{display:grid;grid-template-columns:52px minmax(0,1fr) 92px;gap:8px;padding:4px 0;border-top:1px solid var(--line);font-size:14px}
+.agr.skip{opacity:.5}.agn{font:700 13px "Space Grotesk"}.agq{font-weight:600;color:var(--acc);text-align:right}
+.f1{margin-top:8px;font-size:14px}
+.bab{padding:10px 14px;border-top:1px solid var(--line)}.bat{font:700 15px "Space Grotesk";margin-bottom:6px}
+.bap{padding:6px 0;border-bottom:1px dashed var(--line)}.de0{font-size:15px}
+b.hl{background:light-dark(#fff1a8,#4a4210);padding:0 2px;border-radius:2px}
+@media(max-width:700px){.pr,.colh{grid-template-columns:1fr}.colh span+span{display:none}}
+@media print{nav,#modes,.big,header .big{display:none!important}body{font-size:13px}main{padding:0}.vc{margin:10px 0}.vc .txt{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pr,.colh{grid-template-columns:1fr 1fr!important}.colh span+span{display:block!important}}
+</style>
+<main class="w" id="out"></main>
+
+<style>
+.tb{max-width:760px;margin:0 auto}
+.tb .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tb .score{font:700 20px "Space Grotesk"}
+.ch{display:block;width:100%;text-align:left;min-height:52px;padding:10px 14px;margin:8px 0;border:1px solid var(--line);background:var(--bg);border-radius:6px;font-size:16px}
+.ch.ok{background:var(--ok);border-color:var(--acc)}
+.ch.bad{background:var(--bad);border-color:#d24b3e}
+.ch .ru{display:none}.done .ch .ru{display:block}
+.pri{background:var(--ink);color:var(--bg);border:0;border-radius:4px;min-height:48px;padding:0 22px;font-weight:600}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:0 14px}
+.empty{padding:40px 0;color:var(--mut)}
+.faq{max-width:760px}.faq h2{font-size:30px;margin:10px 0 16px}.faq details{border-bottom:1px solid var(--line);padding:6px 0}.faq summary{font-weight:600;color:var(--ink);font-size:17px;min-height:44px;display:flex;align-items:center}.faq p,.faq li{margin:6px 0}
+</style>
+
+<script src="data.js"></script>
+<script src="ltx.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={m:'cards',t:'0',v:'all'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('lb2st')||'{}'))}catch(e){}
+let wrong=new Set();try{wrong=new Set(JSON.parse(localStorage.getItem('lb2w')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('lb2st',JSON.stringify(st));localStorage.setItem('lb2w',JSON.stringify([...wrong]))}catch(e){}};
+const TN={1:'Teil 1',2:'Teil 2',3:'Teil 3',4:'Teil 4',5:'Beschwerde 19–20',6:'Задание БА'};
+let keys=Object.keys(LV);
+const vname=k=>`${TN[LV[k].t]} · вариант ${LV[k].v}`;
+const vhead=k=>{const x=LV[k];return `<div class="vh"><h2>${esc(vname(k))}</h2><div class="k">${esc(x.keys)}</div>${x.tests?`<span class="tag">тест ${esc(x.tests)}</span>`:''}</div>`};
+const sel=()=>keys.filter(k=>(st.t==='0'||String(LV[k].t)===st.t)&&(st.v==='all'||st.v===k));
+const rfw=x=>`<span class="rf ${x}">${x==='R'?'Richtig':'falsch'}</span>`;
+const P=k=>{const m=M1[k]||M3[k];return m.p||(M1[m.from]||M3[m.from]).p};
+const adOf=(k,l)=>M1[k].ads.find(a=>a[0]===l);
+const anOf=(k,l)=>M3[k].ans.find(a=>a[0]===l);
+const full=(k,l)=>{const t=LTX[k];return t&&typeof t==='object'?(t[l]||''):''};
+const ptext=(k,n)=>{const t=LTX[k]||{};const src=t._p?t:(M3[k]&&M3[k].from?LTX[M3[k].from]:{});return ((src._p||{})[n]||[])[2]||''};
+const txtBox=(k,lbl)=>typeof LTX[k]==='string'&&LTX[k]?`<details class="txt"><summary>${lbl||'Текст задания (DE)'}</summary><div>${esc(LTX[k])}</div></details>`:'';
+
+let total=0;for(const k in LQ)total+=LQ[k].length;for(const k in M1)total+=P(k).length;for(const k in M3)total+=P(k).length;
+$('#cnt').textContent=total;$('#vcnt').textContent=keys.length;
+
+function fillSel(){const ks=keys.filter(k=>st.t==='0'||String(LV[k].t)===st.t);if(st.v!=='all'&&!ks.includes(st.v))st.v='all';
+ $('#vsel').innerHTML='<option value="all">Все варианты</option>'+ks.map(k=>`<option value="${k}"${k===st.v?' selected':''}>${esc(vname(k))} — ${esc(LV[k].keys.slice(0,36))}…</option>`).join('')}
+
+/* ---------- Карточки ---------- */
+for(const k in BAC){LV['T'+k]={t:6,v:LV[k].v,tests:LV[k].tests,keys:BAC[k].t[0]};KEYS['T'+k]=[[BAC[k].t[0],BAC[k].t[1]]]}
+const keyHtml=k=>`<div class="keys">Узнать по: ${(KEYS[k]||[]).map(x=>`<span>${esc(x[0])}${x[1]?` <i>(${esc(x[1])})</i>`:''}</span>`).join('')}</div>`;
+const vcHead=(k,extra)=>`<header><h2>${esc(vname(k))}${LV[k].tests?`<span class="ttag">тест ${esc(LV[k].tests)}</span>`:''}</h2>${extra||keyHtml(k)}</header>`;
+const adTr=(k,l)=>(ADTR[k]||{})[l]||'';
+const t3de=(k,kind,id)=>((T3DE[k]||{})[kind]||{})[id]||'';
+const two=(de,ru)=>`<div class="de">${esc(de)}</div>${ru?`<div class="ruv">${esc(ru)}</div>`:''}`;
+const anc=(lbl,de,ru)=>`<div class="anc"><span class="al">${lbl}</span> <b>${esc(de)}</b> <span class="ruv">(${esc(ru)})</span></div>`;
+const bold=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b class="hl">$1</b>');
+const trapLine=(de,ru)=>`<div class="no2">✗ Ловушка: <b>${esc(de)}</b> <span class="ruv">(${esc(ru)})</span></div>`;
+function card(k){
+ const L=LV[k];
+ if(L.t===6){const b=BAC[k.slice(1)];
+  const block=(ttl,arr)=>`<div class="bab"><div class="bat">${ttl}</div>${arr.map(c=>`<div class="bap"><div class="de0">${bold(c[0])}</div><div class="ruv">${bold(c[1])}</div></div>`).join('')}</div>`;
+  return `<section class="vc">${vcHead(k,`<div class="sub">${esc(b.t[0])} <i>(${esc(b.t[1])})</i></div>`)}${block('Задача от шефа (Hallo …)',b.chef)}${block('Письмо клиента (Sehr geehrte …)',b.kunde)}</section>`}
+ if(M1[k]){const used=P(k).map(p=>p[3]);const A=ANC1[k]||{p:{},t:{}};
+  return `<section class="vc">${vcHead(k)}<div class="colh"><span>Кто и что ищет — якорь задания</span><span>Объявление: заголовок + якорь в тексте</span></div>`+
+  P(k).map(p=>{const a=adOf(k,p[3]);const x=A.p[p[0]]||[];return `<div class="pr"><div class="l"><span class="nm">${p[0]}.</span>${two(p[1],p[2])}${x[0]?anc('якорь:',x[0],x[1]):''}</div><div class="r"><div class="de">${esc(a[1])}</div><div class="ruv">(${esc(adTr(k,a[0]))})</div>${x[2]?anc('в тексте:',x[2],x[3]):''}</div></div>`}).join('')+
+  `<div class="trap"><b>Лишние объявления — ловушки</b>${M1[k].ads.filter(a=>!used.includes(a[0])).map(a=>{const t=A.t[a[0]];return `<p><span class="de">${esc(a[1])}</span> <span class="ruv">(${esc(adTr(k,a[0]))})</span>${t?`<br>в тексте: <b>${esc(t[0])}</b> <span class="ruv">(${esc(t[1])})</span>`:''}<br><span class="why2">${esc(a[2])}</span></p>`}).join('')}</div></section>`}
+ if(M3[k]){const S=S3[k];const pp=P(k);const xp=pp.find(p=>p[3]==='X');
+  const head=`<div class="sub">${esc(S.topic[0])} <i>(${esc(S.topic[1])})</i></div><div class="keys"><span>X = ${esc(xp[1])}: ${esc(S.p[xp[0]][0])} <i>(${esc(S.p[xp[0]][1])})</i></span></div><div class="xw">${esc(S.x)} В каждом варианте ровно один X: 3 человека получают ответ, 3 ответа из 6 — ловушки.</div>`;
+  const tr=anOf(k,S.trap[0]);
+  return `<section class="vc">${vcHead(k,head)}<div class="colh"><span>Вопрос в форуме</span><span>Подходящий ответ</span></div>`+
+  pp.map(p=>{const a=p[3]==='X'?null:anOf(k,p[3]);const sp=S.p[p[0]];return `<div class="pr"><div class="l"><span class="nm">${p[0]}. ${esc(p[1])}</span><div class="big2">${esc(sp[0])}</div><div class="ruv">(${esc(sp[1])})</div><div class="long">${esc(t3de(k,'p',p[0]))}<br><span class="ruv">${esc(p[2])}</span></div></div>${a?`<div class="r"><span class="nm">${esc(a[1])}</span><div class="big2">${esc(S.a[a[0]][0])}</div><div class="ruv">(${esc(S.a[a[0]][1])})</div><div class="long">${esc(t3de(k,'a',a[0]))}<br><span class="ruv">${esc(a[2])}</span></div></div>`:`<div class="r x"><div class="big2">X — kein passender Beitrag</div><div class="ruv">(подходящего ответа нет)</div></div>`}</div>`}).join('')+
+  `<div class="trap"><b>Главная ловушка</b><p><span class="nm">${esc(tr[1])}:</span> <b>${esc(S.a[tr[0]][0])}</b> <span class="ruv">(${esc(S.a[tr[0]][1])})</span><br>${esc(S.trap[1])}</p></div></section>`}
+ // Teil 2, 4, 5
+ const isT4=L.t===4, isT5=L.t===5, P4k=P4[k], B=B5[k];
+ let head='';
+ if(L.t===2){const s=SUB2[k];head=`<div class="subs">Willkommensmappe für neue Mitarbeiter… <i>(одинаково у всех)</i></div><div class="sub">${esc(s[0])} <i>(${esc(s[1])})</i></div>`}
+ else if(isT5){head=`<div class="sub">${esc((KEYS[k]||[[k]])[0][0])} <i>(${esc((KEYS[k]||[['','']])[0][1])})</i></div><div class="keys"><span>Суть: ${esc(B.e[0])} <i>(${esc(B.e[1])})</i></span></div>`}
+ let agenda='';
+ if(isT4){const qOf=n=>Object.keys(P4k.q).find(q=>P4k.q[q]===n);
+  agenda=`<div class="agenda"><div class="agh">Повестка (Tagesordnungspunkte) — вопросы 14–18 идут сверху вниз, один пункт пропущен</div>${P4k.tops.map((t,i)=>{const q=qOf(i+1);return `<div class="agr${q?'':' skip'}"><span class="agn">TOP ${i+1}</span><span>${esc(t[0])} <span class="ruv">(${esc(t[1])})</span></span><span class="agq">${q?'→ вопрос '+q:'пропущен'}</span></div>`}).join('')}<div class="f1">Факт TOP 1 (для вопроса 14): <b>${esc(P4k.f1[0])}</b> <span class="ruv">(${esc(P4k.f1[1])})</span></div></div>`}
+ const rows=LQ[k].map(q=>{const x=q[8]||{};const o=q[3],a=q[4];
+  const ti=(TRAP[k]||{})[q[0]];
+  const topTag=isT4?`<span class="alt">TOP ${P4k.q[q[0]]}</span>`:'';
+  const left=`<div class="l"><span class="nm">${q[0]}.</span>${topTag}${two(q[1],q[2])}</div>`;
+  const sa=isT4?P4k.a[q[0]]:null;
+  const sig=q[6]&&q[6]!=='—'?`<div class="anc"><span class="al">в тексте:</span> <i>«${esc(q[6])}»</i> <span class="ruv">(${esc(q[7])})</span></div>`:'';
+  let right=`<div class="r">${sa?`<div class="big2">${esc(sa[0])}</div><div class="ruv">(${esc(sa[1])})</div>`:''}`;
+  if(!o)right+=`<div class="ans2">→ ${a==='R'?'Richtig':'falsch'} <span class="ruv">(${a==='R'?'верно':'неверно'})</span></div><div class="why">Факт: ${esc(q[5])}</div>${sig}`;
+  else right+=`<div class="ans2">→ ${esc(o[a][0])}</div><div class="ruv">(${esc(o[a][1])})</div>${sig}${ti!=null&&o[ti]&&!/не записан/.test(o[ti][0])?trapLine(o[ti][0],o[ti][1]):''}`;
+  right+='</div>';
+  const flip=(FLIP[k]||{})[q[0]]||x.warn;const chef=B&&B.chef&&B.chef[q[0]];
+  return `<div class="pr">${left}${right}</div>${flip?`<div class="trap"><b>⚠ Бывает другая формулировка</b>${esc(flip)}</div>`:''}${chef?`<div class="trap"><b>⚠ Шеф ≠ клиент</b>${esc(chef)}</div>`:''}`}).join('');
+ return `<section class="vc">${vcHead(k,head||undefined)}${agenda}${txtBox(k,'Полный текст (DE) — открыть')}<div class="colh"><span>Вопрос</span><span>${isT4?'Якорь → ответ → ловушка':'Ответ → опорные слова → ловушка'}</span></div>${rows}</section>`}
+const cards=()=>sel().map(card).join('')||'<p class="empty">Ничего не выбрано.</p>';
+
+/* ---------- Тест ---------- */
+let pool=[],pi=0,sc=0,done=0,onlyWrong=false;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function build(){pool=[];for(const k of sel()){
+ if(LV[k].t===6)continue;
+ if(M1[k])P(k).forEach(p=>pool.push({id:`${k}|${p[0]}`,k,m1:1,p}));
+ else if(M3[k])P(k).forEach(p=>pool.push({id:`${k}|${p[0]}`,k,m3:1,p}));
+ else for(const q of LQ[k]){pool.push({id:`${k}|${q[0]}`,k,q,o:q[3],a:q[4],qd:q[1],qr:q[2]});((q[8]||{}).alt||[]).forEach((a,ai)=>pool.push({id:`${k}|${q[0]}|a${ai}`,k,q,o:a[2],a:a[3],qd:a[0],qr:a[1]}))}}
+ if(onlyWrong)pool=pool.filter(p=>wrong.has(p.id));pool=shuf(pool);pi=0;sc=0;done=0}
+function test(){
+ const head=`<div class="bar"><span class="score">${sc} / ${done}</span><span class="ru">${pool.length?`${Math.min(pi+1,pool.length)} из ${pool.length}`:''}</span><span><button class="sec" id="rst">Заново</button> <button class="sec" id="ow">${onlyWrong?'Все вопросы':'Только ошибки ('+wrong.size+')'}</button></span></div>`;
+ if(!pool.length)return `<div class="tb">${head}<p class="empty">${onlyWrong?'Ошибок нет — отлично.':'Ничего не выбрано.'}</p></div>`;
+ if(pi>=pool.length)return `<div class="tb">${head}<div class="card"><h2>Готово: ${sc} из ${done}</h2><p>Ошибки сохранены — нажмите «Только ошибки», чтобы повторить их.</p><button class="pri" id="rst2">Ещё раз</button></div></div>`;
+ const p=pool[pi];let body;const tag=`<div class="tag">${esc(vname(p.k))} · № ${p.m1||p.m3?p.p[0]:p.q[0]}</div><div class="ru" style="margin:6px 0">${esc(LV[p.k].keys)}</div>`;
+ if(p.m1){const ch=shuf(M1[p.k].ads);
+  body=`${tag}<div class="card"><div class="q">${esc(p.p[1])}</div><details><summary>Перевод</summary><div class="ru">${esc(p.p[2])}</div></details></div><p class="ru">Какое объявление подходит?</p>
+  ${ch.map(a=>`<button class="ch" data-ok="${a[0]===p.p[3]?1:0}"><b>${esc(a[1])}</b><span class="ru">(${esc(adTr(p.k,a[0]))}) — ${esc(a[2])}</span></button>`).join('')}`}
+ else if(p.m3){const ch=shuf(M3[p.k].ans).concat([['X','X','']]);
+  body=`${tag}<div class="card"><div class="q">${esc(p.p[1])}</div><div>${esc(t3de(p.k,'p',p.p[0]))}</div><details><summary>Перевод</summary><div class="ru">${esc(p.p[2])}</div></details></div><p class="ru">Какой ответ из форума подходит? (X — никакой)</p>
+  ${ch.map(a=>a[0]==='X'?`<button class="ch" data-ok="${p.p[3]==='X'?1:0}"><b>X — подходящего ответа нет</b><span class="ru">ни один ответ не подходит</span></button>`:`<button class="ch" data-ok="${a[0]===p.p[3]?1:0}"><b>${esc(a[1])}:</b> ${esc(t3de(p.k,'a',a[0]))}<span class="ru">${esc(a[2])}</span></button>`).join('')}`}
+ else{const x=p.q[8]||{};const ch=p.o?shuf([0,1,2]):['R','F'];
+  body=`${tag}${txtBox(p.k,'Текст (на экзамене он у вас перед глазами)')}<div class="card"><div class="q">${esc(p.qd)}</div><details><summary>Перевод</summary><div class="ru">${esc(p.qr)}</div></details></div>
+  ${ch.map(c=>p.o?`<button class="ch" data-ok="${c===p.a?1:0}">${esc(p.o[c][0])}<span class="ru">${esc(p.o[c][1])}</span></button>`:`<button class="ch" data-ok="${c===p.a?1:0}">${c==='R'?'Richtig':'falsch'}<span class="ru">${c==='R'?'верно':'неверно'}</span></button>`).join('')}
+  <div id="fb" hidden><div class="fact"><div>${esc(p.q[5])}</div>${p.q[6]&&p.q[6]!=='—'?`<div class="sig">«${esc(p.q[6])}»</div><div class="ru">${esc(p.q[7])}</div>`:''}</div>${x.warn?`<div class="warn">⚠ ${esc(x.warn)}</div>`:''}</div>`}
+ return `<div class="tb">${head}<div id="qz">${body}</div><p><button class="pri" id="nx" hidden>Дальше →</button></p></div>`}
+
+/* ---------- FAQ ---------- */
+const FAQ=[
+["Откуда эти ответы и насколько им верить?",`<p>Из сборника «Alle Information» от 08.12.26 Telegram-группы B2_C2_Deutsch: участники после экзамена восстанавливают тексты и отмечают ответы. В Teil 1 и 3 буквы стоят прямо у заданий, в Teil 2, 4 и Beschwerde — жёлтым выделением. Это не официальные ответы telc, но почти везде стоит «100 %». Немецкий в сборнике местами с опечатками.</p>`],
+["Как устроен Lesen на экзамене?",`<ul><li><b>Teil 1</b> (1–5): 5 человек — 8 коротких объявлений. 3 объявления лишние.</li><li><b>Teil 2</b> (6–9): два текста из «Willkommensmappe», к каждому richtig/falsch + вопрос a/b/c.</li><li><b>Teil 3</b> (10–13): 4 вопроса в форуме — 6 ответов, может быть X (ответа нет).</li><li><b>Teil 4</b> (14–18): протокол совещания, 5 вопросов a/b/c.</li><li><b>19–20</b>: вопросы к письму-жалобе перед Beschwerdeantwort.</li></ul><p>Каждое задание — 3 балла, всего 60; для 36 баллов нужно 12 верных из 20. В первый раз было 39 = 13 верных: запас всего один ответ.</p>`],
+["Почему «учить факт, а не букву»?",`<p>В сборнике видно: один и тот же текст приходит с новыми именами, другим порядком людей и даже другой формулировкой вопроса (например, «schließt E-Zigaretten <b>aus</b>» → falsch, «schließt … <b>ein</b>» → richtig). Поэтому в тесте варианты всегда перемешаны, а в объяснениях указаны ловушки.</p>`],
+["Как узнать вариант на экзамене?",`<p><b>Главный принцип:</b> учим не букву, а пару «якорь в задании → якорь (синоним) в тексте». Имена и буквы меняют, якоря остаются.</p><p>Teil 1 и 3 — по именам и ситуациям людей (в заголовке каждого варианта список). Teil 2 — по заголовку текста (Rauchen, Berichtsheft, Kantine…). Teil 4 — по повестке и вопросам 15–18 (вопрос 14 почти всегда про формальности TOP 1 и одинаков у всех). Вопросы идут по протоколу сверху вниз, один пункт пропущен. Beschwerde — по фирме и клиенту.</p>`],
+["В каком порядке заниматься?",`<ol><li><b>Карточки</b>: 2–3 варианта одной части за раз. Слева задание и его якорь, справа — ответ и якорь в тексте, ✗ — главная ловушка. Teil 4: сначала повестка — какой вопрос к какому пункту.</li><li><b>Тест</b> по этим вариантам, пока не будет без ошибок.</li><li>Распечатка (PDF) — повторять без экрана.</li><li>Раз в неделю — тест «Все» и потом «Только ошибки».</li></ol>`],
+["Зачем тексты, если ответы уже есть?",`<p>На экзамене сначала нужно быстро узнать текст. Если хотя бы раз пробежать его глазами, вариант узнаётся с первой строки. Плюс это тренировка чтения: ищите в тексте сигнальную фразу, которая дана в объяснении.</p>`],
+["Почему тексты без перевода?",`<p>Перевод есть у каждого вопроса, варианта ответа, объявления и короткого содержания ответов в форуме. Полные тексты (около 50 страниц) оставлены по-немецки. Перевод — отдельная большая работа, её можно сделать позже.</p>`],
+["Что значит жёлтая плашка ⚠?",`<p>Место, где ответ группы под вопросом или у вопроса есть другая версия текста. Прочитайте пояснение: там сказано, на что смотреть в тексте на экзамене.</p>`],
+["Где хранятся мои ошибки?",`<p>В памяти браузера на этом устройстве. На другое устройство они не переносятся. Если очистить данные браузера — список ошибок обнулится.</p>`],
+["Как поставить на телефон и пользоваться без интернета?",`<ol><li>Создайте на GitHub репозиторий, например <b>lesen-b2</b>.</li><li>Add file → Upload files → все файлы из архива → Commit.</li><li>Settings → Pages → Branch main, / (root) → Save.</li><li>Откройте kirujka.github.io/lesen-b2 на телефоне → «На экран Домой».</li><li>После первого открытия работает офлайн.</li></ol>`]];
+const faq=()=>`<div class="faq"><h2>Вопросы и ответы</h2>${FAQ.map(f=>`<details><summary>${f[0]}</summary>${f[1]}</details>`).join('')}</div>`;
+
+function draw(){for(const b of document.querySelectorAll('#modes button'))b.setAttribute('aria-pressed',b.dataset.m===st.m);
+ for(const b of document.querySelectorAll('#teile button'))b.setAttribute('aria-pressed',b.dataset.t===st.t);
+ $('#teile').style.display=$('#vsel').style.display=st.m==='faq'?'none':'';
+ if(!['cards','test','faq'].includes(st.m))st.m='cards';$('#out').innerHTML=st.m==='cards'?cards():st.m==='faq'?faq():test();save()}
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.m=b.dataset.m;if(st.m==='test')build();draw()});
+$('#teile').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.t=b.dataset.t;fillSel();build();draw()});
+$('#vsel').addEventListener('change',e=>{st.v=e.target.value;build();draw()});
+$('#out').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='rst'||b.id==='rst2'){build();draw();return}
+ if(b.id==='ow'){onlyWrong=!onlyWrong;build();draw();return}
+ if(b.id==='nx'){pi++;draw();window.scrollTo(0,0);return}
+ if(b.classList.contains('ch')){const qz=$('#qz');if(qz.classList.contains('done'))return;qz.classList.add('done');
+  const p=pool[pi],ok=b.dataset.ok==='1';done++;if(ok){sc++;wrong.delete(p.id)}else wrong.add(p.id);
+  for(const c of qz.querySelectorAll('.ch'))if(c.dataset.ok==='1')c.classList.add('ok');if(!ok)b.classList.add('bad');
+  const fb=$('#fb');if(fb)fb.hidden=false;for(const d of qz.querySelectorAll('.card details'))d.open=true;
+  $('#nx').hidden=false;$('#nx').focus();save();document.querySelector('.score').textContent=`${sc} / ${done}`}
+});
+keys=Object.keys(LV);fillSel();build();draw();
+if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>

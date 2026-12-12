@@ -1,0 +1,105 @@
+// Дополнение: ключи узнавания с переводом, переводы заголовков объявлений, немецкие ключевые фразы Teil 3.
+const KEYS = {
+ "1-1":[["Moutasem","как обращаться к коллегам"],["Selma","уволили"],["Anka","обучение на языки"],["Sean","профессор биологии"],["Yassin","опыт за границей"]],
+ "1-1b":[["те же люди, что в №1",""],["Innovativer Klimaschutz","инновационная защита климата — новое объявление b"]],
+ "1-1c":[["Mariarita","уволили"],["Ettorina","обучение на языки"],["Thom","учёный"],["Baldassarre","опыт в разных странах"],["Levi","как обращаться к коллегам"]],
+ "1-2":[["Junis","своя мастерская"],["Maria","разнорабочая → профессия"],["Nikolett","семья и работа"],["Amin","фриланс после языков"],["Samita","увольнение по произв. причинам"]],
+ "1-3":[["Lamia","беременность на собеседовании"],["Raymond","работа через интернет"],["Karl","своё кафе"],["Sean","больной сын в офисе"],["Ramona","туризм"]],
+ "1-3b":[["Yuan Javier","работа через интернет"],["Paul","своё кафе"],["Avio","больной сын в офисе"],["Nora","туризм"],["Anna Maria","беременность на собеседовании"]],
+ "1-4":[["Laura","опыт во время учёбы"],["Igor","семья, работа в Европе"],["Jens","экология в фирмах"],["Jasmin","проблемы с коллегами"],["Somayeh","своё архитектурное бюро"]],
+ "1-5":[["Yasmina","профессия после школы"],["Jason","молодая фирма"],["Hannah","моббинг"],["Gacer","обязательны ли курсы"],["Assem","экзамен на мастера"]],
+ "1-6":[["Silvie","продавщица, карьера"],["Brian","компьютерные курсы из дома"],["Carl","своё эко-агентство"],["Mira","потеряла работу"],["Karim","надёжная отрасль"]],
+ "1-7":[["Kurt","идеи для резюме"],["Juliette","вымотана"],["Peter","нервничает перед стартом"],["Katharina","низкие зарплаты в отрасли"],["Carlos","хоумофис"]],
+ "1-8":[["Barbara","основы испанского"],["Frank","зарплата ниже отраслевой"],["Petra","моббинг"],["Sandra","опыт за границей"],["Felix","сменить профессию"]],
+ "2a-1":[["Zugangskontrolle","контроль доступа"],["Zeiterfassung","учёт рабочего времени"],["Firmenausweis","пропуск"],["PersoTime","система учёта"]],
+ "2a-2":[["Arbeitszeit","рабочее время"],["Gleitzeit","скользящий график"],["Kernarbeitszeit 9–15:30","обязательное время"]],
+ "2a-2b":[["Arbeitszeit","рабочее время"],["40 Stunden","40 часов"],["Kernzeit 10–15","обязательное время"]],
+ "2a-3":[["Urlaub","отпуск"],["26 Tage","26 дней"],["Antrag bis 15.11.","заявление до 15.11"]],
+ "2a-4":[["Regelungen am Arbeitsplatz","правила на рабочем месте"],["AKO.KG",""],["Frau Scholz","уполномоченная по безопасности"]],
+ "2a-5":[["Betriebssport","спорт на предприятии"],["Fitnessraum","фитнес-зал"],["Deskbike","велотренажёр под стол"]],
+ "2a-6":[["Einführungstag","день введения новичков"],["Sicherheitssystem","система безопасности"]],
+ "2a-7":[["Essen in der Kantine","еда в столовой"],["24 Stunden","круглосуточно"],["Drei-Schicht-System","три смены"]],
+ "2a-8":[["Firmenorganigramm","структура фирмы"],["Frau Müller","выдаёт пропуск и одежду"],["Herr Scholz","отпуска"]],
+ "2b-1":[["Arbeitsunfälle","несчастные случаи на работе"],["Berufsgenossenschaft","профобъединение (страховщик)"],["Wegeunfälle","случаи по дороге"]],
+ "2b-2":[["Datenschutz","защита данных"],["Seminar WissMax","семинар WissMax"],["alle drei Jahre","раз в три года"]],
+ "2b-2b":[["Datenschutz","защита данных"],["Seminar","семинар"],["jedes Jahr","каждый год"]],
+ "2b-3":[["Rauchen","курение"],["E-Zigaretten","электронные сигареты"],["Terrassentür","дверь на террасу"]],
+ "2b-4":[["Lebensarbeitszeitkonto","счёт рабочего времени на всю жизнь"],["Classic Vario",""],["Homeoffice","работа из дома"]],
+ "2b-5":[["Berichtsheft","дневник обучения"],["Azubis","ученики"],["Ausbildungsleiter","руководитель обучения"]],
+ "2b-6":[["Datenschutz","защита данных"],["Passwörter","пароли"],["Dr. Sevici","уполномоченный по данным"]],
+ "2b-7":[["Arbeitsunfall","несчастный случай на работе"],["Berufsgenossenschaft","профобъединение"],["Durchgangsarzt","врач страховой службы"]],
+ "3-1":[["Gabi","ребёнок заболел в отпуске"],["Charlotte","шеф грозит увольнением"],["Lars","забыл позвонить"],["Kamil","больничный с 1-го дня"]],
+ "3-1b":[["те же, что в №1",""],["ответ d с другим текстом",""]],
+ "3-1c":[["Petra","шеф грозит увольнением"],["Giovanni","забыл позвонить"],["Leo","больничный с 1-го дня"],["Ines Maria","ребёнок заболел в отпуске"]],
+ "3-2":[["Inka","ясли, шеф грозит"],["Jacqueline","беременна во время обучения"],["Hans-Peter","учиться под 50"],["Max","нет 18, бросить обучение"]],
+ "3-3":[["Som","суббота, дети"],["Reinhold","снова на полный день"],["Mandy","перерыв 3 года"],["Nici","неполный день и карьера"]],
+ "3-4":[["Thia","25 дней отпуска"],["Marilena","график в последний момент"],["Hans","шеф отменяет отпуск"],["Lisa","практика и суббота"]],
+ "3-5":[["Mikke","крюк через детсад"],["Ludmilla","нет парковки"],["Peter","S-Bahn отменили"],["Ingo","автобус опаздывает"]],
+ "3-5b":[["Natalie","нет парковки"],["Batiste","S-Bahn отменили"],["Alfons","автобус опаздывает"],["Karel","крюк через детсад"]],
+ "3-6":[["Claudia","униформа"],["Maisel","поездка в поезде"],["Cristof","курс в выходные"],["Samira","переодевание после велосипеда"]],
+ "3-7":[["Torsten","пенсия раньше 67"],["Hella","пенсия после детей"],["Petra","уйти вместе с мужем"],["Leni","копить на пенсию"]],
+ "3-8":[["Natalja","декрет 1 или 3 года"],["Katrin","беременна, смена до 21:00"],["Giovanni","декрет позже"],["Sandra","Elterngeld и работа"]],
+ "4-1":[["Zulieferer","поставщик"],["Fahrtenbuch","журнал поездок"],["Überstundenregelung","правило сверхурочных"]],
+ "4-1b":[["Zulieferer","поставщик"],["Fahrtenbuch","журнал поездок"],["новый вопрос 14",""]],
+ "4-2":[["Werbemaßnahmen","рекламные меры"],["Herr Hamann",""],["Fahrradständer","велопарковки"],["Frau Schlosser","уходит в декрет"]],
+ "4-2b":[["Werbemaßnahmen","рекламные меры"],["Fahrradständer","велопарковки"],["Frau Schlosser",""],["новые вопросы",""]],
+ "4-3":[["Personalthemen","кадровые вопросы"],["Urlaubssperre","запрет отпусков"],["Messe Dresden","ярмарка в Дрездене"]],
+ "4-4":[["Werbestrategie","рекламная стратегия"],["Reinigungsfirma","клининговая фирма"],["Jobticket","проездной от фирмы"],["Streik in Litauen","забастовка в Литве"]],
+ "4-5":[["Frau Wagner",""],["Krankmeldung","больничный"],["Kantine","столовая (ремонт)"]],
+ "4-6":[["Frau Bruhns","новая в бухгалтерии"],["Erste-Hilfe-Kurs","курс первой помощи"],["Betriebsausflug","поездка коллективом"]],
+ "4-7":[["Kosteneinsparung","экономия"],["Lagerbestand","складской запас"],["Betriebsarzt","заводской врач"],["Altersvorsorge","пенсионные накопления"]],
+ "4-8":[["Marketingmaßnahmen","маркетинг"],["Überstundenregelung","сверхурочные"],["Jobticket","проездной"],["Fitnesscenter","фитнес-центр"]],
+ "4-9":[["Frau Schäfer","протоколистка"],["Fertigungsanlage","производственная установка"],["Sommerfest","летний праздник"]],
+ "5-1":[["Putzdienst","служба уборки"],["Herr Lassner","клиент"]],
+ "5-2":[["Tischlampe","настольная лампа"],["Frau Berger / Frau Lutz","клиентка"]],
+ "5-2b":[["Tischlampe","настольная лампа"],["Lagerfehler","ошибка склада"],["Betta Lutz",""]],
+ "5-3":[["Website","сайт"],["Herr Stiller","клиент"],["Agentur","агентство"]],
+ "5-4":[["Spülmaschine","посудомоечная машина"],["Wasserschaden","залив"],["Herr Krüger",""]],
+ "5-5":[["Umzug","переезд"],["Herr Zaun / Lozano","клиент"]],
+ "5-6":[["Drucker","принтер"],["Papierstau","застревание бумаги"],["Mova / Cavone",""]],
+ "5-7":[["falsche Rechnung","неверный счёт"],["Rabatt","скидка"],["Herr Schmidt",""]],
+ "5-8":[["mangelhafte Lieferung","поставка с браком"],["T-Shirts","футболки"],["Herr Schramm",""]],
+ "5-9":[["Pflanzenlieferung","поставка растений"],["Frau Talheim",""]]
+};
+
+// Переводы заголовков объявлений Teil 1: ключ варианта → буква → перевод
+const ADTR0 = {a:"Вперёд, к приключениям!",b:"Германо-японское сотрудничество",c:"Работа с хорошими перспективами",d:"Используйте право себе на пользу!",e:"Правила поведения в рабочей жизни",f:"Уверенно по телефону",g:"Почему бы не уехать совсем далеко?",h:"Число исков снижается"};
+const ADTR = {
+ "1-1":ADTR0,
+ "1-1b":{...ADTR0,b:"Инновационная защита климата"},
+ "1-1c":{...ADTR0,b:"Инновационная защита климата"},
+ "1-2":{a:"Внимание: увольнение",b:"Автоотрасль по-прежнему процветает",c:"Фирмы делают ставку на гибкие условия труда",d:"Поддержка самозанятых",e:"Быть самому себе начальником!",f:"Неквалифицированные работники по-прежнему в проигрыше",g:"Как справиться с увольнением",h:"Пути и шансы"},
+ "1-3":{a:"Освобождение для ухода — для мам и пап",b:"Советы для женщин в профессии",c:"Чтобы затраты окупились",d:"Сообщает союз туристической отрасли",e:"Всё о защите материнства",f:"Права работающих родителей",g:"От мечты к реальности",h:"Правильный выбор экономит время и нервы"},
+ "1-3b":{a:"Уход за членами семьи",b:"Советы для женщин в профессии",c:"Чтобы затраты окупились",d:"Сообщает союз туристической отрасли",e:"Всё о защите материнства",f:"Дети на рабочем месте",g:"От мечты к реальности",h:"Правильный выбор экономит время и нервы"},
+ "1-4":{a:"Успешно идти новыми путями",b:"Зелёное рабочее место",c:"Изменившееся покупательское поведение",d:"Теперь в книжных магазинах",e:"Правильное место практики",f:"История успеха",g:"Фирма недвижимости расширяется",h:"Новая брошюра"},
+ "1-5":{a:"Помощь пострадавшим",b:"Сильная команда",c:"Немцы боятся риска",d:"Ремесло и карьера — совместимо?",e:"Без стресса к цели",f:"Больше никогда не жертва",g:"Обязательно или добровольно",h:"План карьеры для многообещающего пути"},
+ "1-6":{a:"Пищевая отрасль процветает",b:"Учиться на чужих ошибках",c:"Шансы в рознице",d:"Хорошие новости для уволенных",e:"Что теперь?",f:"Новая серия курсов в Arcadio",g:"Когда сотрудники увольняются",h:"Образование в новую эпоху"},
+ "1-7":{a:"Сделать рабочее место продуктивным",b:"Без самодисциплины не получится",c:"Как правильно указать хобби в резюме",d:"Что выдаёт о нас язык тела",e:"Первый рабочий день в новой фирме",f:"Справедливая оплата?",g:"Физические последствия стресса",h:"Женщины всё ещё зарабатывают слишком мало"},
+ "1-8":{a:"Ищут иностранных специалистов",b:"К новым берегам!",c:"Довольные сотрудники",d:"Джунгли трудового мира",e:"Дело начальника",f:"Разносторонне квалифицирован!",g:"Не дайте коллегам испортить вам рабочие будни",h:"Расширить горизонт"}
+};
+
+// Teil 3: немецкие ключевые фразы людей (по номеру) и ответов (по букве)
+const P31={g:"Gleich am ersten Urlaubstag wurde meine Kleine krank … Wie ist das, wenn das Kind krank wird?",c:"Mein Chef hat mir mit Kündigung gedroht, wenn ich mehr als einen Tag fehle.",l:"Leider habe ich vergessen, meinen Arbeitgeber anzurufen. Jetzt will mein Chef mir kündigen.",k:"Mein Chef wollte direkt die Krankschreibung haben. Die braucht man doch erst nach drei Tagen?"};
+const A31D={a:"Wie das in deinem Unternehmen geregelt ist, steht in deinem Arbeitsvertrag.",b:"Nein, vorher musst du erst mal eine Abmahnung bekommen.",c:"Du kannst nicht einfach kommen und gehen, wann du willst.",d:"Das gilt allerdings nicht, wenn du dich um ein krankes Kind kümmern musst.",e:"Ich kann ihn auch ausnahmsweise mit ins Büro nehmen.",f:"Also ich gehe immer gleich am ersten Krankheitstag zum Arzt."};
+const A31D2={...A31D,d:"Anders sieht es aus, wenn du einen Familienangehörigen betreust. Das ist nicht Sache deines Arbeitgebers."};
+const A35D={a:"Der Arbeitgeber hat eine Fürsorgepflicht – aber nur, wenn das ohne zu großen Aufwand geht.",b:"Die Fahrgäste haben meistens Anspruch auf einen Taxigutschein der Bahn.",c:"Bei einem Autounfall bezahlt die Unfallversicherung nur Personenschäden.",d:"Du bist dafür verantwortlich, rechtzeitig an deinem Arbeitsplatz zu erscheinen.",e:"Auf der Toilette bist du zum Beispiel nicht versichert.",f:"Ob du ein Taxi nehmen musst, hängt davon ab, ob die Kosten über deinem Tageslohn liegen."};
+const P35={m:"Ich habe einen Umweg über die Kita gemacht und mir den Knöchel gebrochen. Bin ich versichert?",l:"Ich finde bei der Firma keine Parkmöglichkeit. Muss der Arbeitgeber nicht Parkplätze stellen?",p:"Die S-Bahn ist wegen des Unwetters ausgefallen. Hätte ich ein Taxi nehmen müssen?",i:"Der Bus kommt zu spät. Bin ich verpflichtet, einen früheren Bus zu nehmen?"};
+const T3DE = {
+ "3-1":{p:{10:P31.g,11:P31.c,12:P31.l,13:P31.k},a:A31D},
+ "3-1b":{p:{10:P31.g,11:P31.c,12:P31.l,13:P31.k},a:A31D2},
+ "3-1c":{p:{10:P31.c,11:P31.l,12:P31.k,13:P31.g},a:A31D2},
+ "3-2":{p:{10:"Ich muss immer pünktlich Feierabend machen, weil ich meinen Sohn von der Krippe abholen muss. Mein Chef droht mir mit Kündigung.",11:"Ich habe mit einer Ausbildung begonnen und jetzt bin ich schwanger. Soll ich die Ausbildung abbrechen?",12:"Ich bin Ende 40 und möchte eine Ausbildung zum Steuerfachangestellten anfangen. Habe ich noch Chancen?",13:"Ich bin noch nicht 18. Kann ich die Ausbildung trotzdem einfach kündigen?"},
+  a:{a:"Solange du nicht weniger arbeitest als im Vertrag vereinbart, bist du rechtlich auf der sicheren Seite.",b:"Rein rechtlich kannst du das nicht ohne Zustimmung deiner Eltern machen.",c:"Ich würde die Ausbildung auf keinen Fall abbrechen. Im Finanzbereich hast du gute Aussichten.",d:"Ich würde noch warten, bis dein Kind etwas größer ist.",e:"Während der Schwangerschaft darfst du keine körperlich anstrengenden Arbeiten verrichten.",f:"Es gibt doch Möglichkeiten, das Kind unterzubringen. Versuch, die Ausbildung durchzuziehen."}},
+ "3-3":{p:{10:"Jetzt soll ich samstags ins Büro kommen. Ich habe niemanden, der auf meine Kinder aufpassen kann.",11:"Ich arbeite seit zwölf Jahren 20 Stunden und möchte wieder Vollzeit arbeiten. Habe ich ein Recht darauf?",12:"Ich würde gerne eine dreijährige Auszeit nehmen. Kann ich mir das finanziell leisten?",13:"Ich werde danach Teilzeit arbeiten. Ich habe Angst, in meiner Karriere den Anschluss zu verpassen."},
+  a:{a:"Familie ist das Wichtigste. Ich würde mich auf jeden Fall für Teilzeit entscheiden.",b:"Ich bin ganz klar gegen längere Ladenöffnungszeiten.",c:"Jeder Arbeitnehmer hat einen Rechtsanspruch auf Teilzeitarbeit – nach sechs Monaten.",d:"Soviel ich weiß, hast du keinen Anspruch, in die Vollzeit zurückzukehren.",e:"Der Samstag ist ein normaler Werktag – der Arbeitgeber kann das anordnen.",f:"Du könntest dir doch etwas mehr Freizeit gönnen."}},
+ "3-4":{p:{10:"Ich habe nur 25 Urlaubstage! Stehen mir nicht mehr Tage zu?",11:"Wir bekommen den Dienstplan immer erst am Ende der Vorwoche. Ist das erlaubt?",12:"Mein Urlaub war genehmigt und gebucht – jetzt will mein Chef ihn streichen. Darf er das?",13:"Ich mache ein Pflichtpraktikum. Jetzt soll ich auch Samstag kommen. Bin ich dazu verpflichtet?"},
+  a:{a:"Die Regelung ist gesetzeskonform. Das Minimum liegt sogar nur bei 20 Tagen.",b:"Es gibt keine gesetzliche Regelung dafür, aber sprich mit eurem Chef.",c:"Der Arbeitgeber ist nicht unbedingt verpflichtet, Urlaub zu gewähren.",d:"Für angestellte Arbeitnehmer gibt es keine Einschränkungen – aber keine sieben Tage am Stück.",e:"Man bekommt einen festen Wochentag frei, wenn man immer samstags arbeitet.",f:"Das kann dein Chef nicht einfach so machen. Der Arbeitgeber muss alle Kosten tragen."}},
+ "3-5":{p:{10:P35.m,11:P35.l,12:P35.p,13:P35.i},a:A35D},
+ "3-5b":{p:{10:P35.l,11:P35.p,12:P35.i,13:P35.m},a:A35D},
+ "3-6":{p:{10:"Ich möchte mich lieber im Hotel umziehen. Gilt die Umkleidezeit als Arbeitszeit?",11:"Ich bin mit dem Zug gefahren und habe gelesen. Mein Arbeitgeber will die Überstunden nicht anerkennen.",12:"Ich war am Wochenende auf einer Fortbildung. Die Chefin sagt, das sei meine private Angelegenheit.",13:"Ich komme mit dem Fahrrad und ziehe mich in der Firma um. Jetzt soll ich früher kommen."},
+  a:{a:"Wenn du in Sportkleidung kommst und dich umziehst, ist das Privatsache.",b:"Der Weg zur Arbeit ist private Zeit.",c:"Arbeitnehmer haben alle zwei Jahre Anspruch auf fünf Tage Bildungsurlaub.",d:"Ich finde das Tragen von Dienstkleidung absolut veraltet.",e:"Wenn du selbst entscheidest, eine Fortbildung zu besuchen, ist das reines Privatvergnügen.",f:"Wenn du während der Reise arbeitest, ist das Arbeitszeit; ein Roman gilt als Freizeit."}},
+ "3-7":{p:{10:"Meine Kollegin meinte, dass sie zwei Jahre früher in Rente gehen wird. Geht das überhaupt?",11:"Ich habe wegen meiner Kinder Teilzeit gearbeitet. Werde ich dafür jetzt bestraft?",12:"Mein Mann geht in zwei Jahren in Rente, ich müsste noch vier Jahre arbeiten. Welche Folgen hätte das?",13:"Die normale Rente wird nicht ausreichen. Was kann ich jetzt schon für später tun?"},
+  a:{a:"Kaum jemandem gelingt es, später die Höchstrente zu bekommen.",b:"Erkundige dich, ob eine betriebliche Altersvorsorge angeboten wird.",c:"Nach fünf Jahren hat man Anspruch auf die gesetzliche Rente – egal ob Teilzeit oder Vollzeit.",d:"Man darf früher als mit 67 in Rente gehen, muss aber Abschläge in Kauf nehmen.",e:"Wer nach 1964 geboren ist, muss bis 67 arbeiten – außer mit 45 Beitragsjahren.",f:"Wenn man jung ist, sollte man sein Leben erst einmal genießen."}},
+ "3-8":{p:{10:"Ein Jahr oder bis zu drei Jahre Elternzeit – was stimmt?",11:"Ich bin schwanger. Mein Chef will, dass ich eine Spätschicht bis 21 Uhr übernehme.",12:"Wir sind Auszubildende. Darf man die Elternzeit später beginnen?",13:"Kann man Elterngeld bekommen und gleichzeitig arbeiten?"},
+  a:{a:"Ich würde die Zeit nach der Geburt nicht mit Arbeit verplanen.",b:"Beides ist nicht ganz falsch: bis zu drei Jahre Freistellung, 14 Monate Elterngeld.",c:"Vater und Mutter können die 14 Monate Elterngeld untereinander aufteilen.",d:"Während der Elternzeit darfst du nicht mehr als 30 Stunden pro Woche arbeiten.",e:"Der Mutterschutz beginnt sechs Wochen vor der Geburt.",f:"Ein Arbeitgeber darf eine Schwangere nicht nach 22 Uhr beschäftigen."}}
+};
